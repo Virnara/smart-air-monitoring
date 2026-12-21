@@ -2,10 +2,10 @@
 
 An IoT-based real-time air quality, temperature, and humidity monitoring system using ESP32 and cloud-based edge infrastructure.
 
-[![Live Dashboard](https://img.shields.io/badge/Live--Dashboard-Cloudflare%20Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://smart-air-monitor-dashboard.pages.dev/)
-[![GitHub Repository](https://img.shields.io/badge/Repository-smart--air--monitoring-blue?style=for-the-badge&logo=github)](https://github.com/Virnara/smart-air-monitoring)
+[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://smart-air-monitor-dashboard.pages.dev/)
+[![GitHub Repository](https://img.shields.io/badge/Repository-smart--air--monitoring-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Virnara/smart-air-monitoring)
 ![Platform](https://img.shields.io/badge/Platform-ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white)
-![Language](https://img.shields.io/badge/Language-Arduino%20C%2B%2B-00979D?style=for-the-badge&logo=arduino&logoColor=white)
+![Language](https://img.shields.io/badge/Language-Arduino_C++-00979D?style=for-the-badge&logo=arduino&logoColor=white)
 
 ---
 
@@ -20,33 +20,36 @@ An IoT-based real-time air quality, temperature, and humidity monitoring system 
 ---
 
 ## ✨ Overview
-**Smart Air Monitoring System** is an IoT project designed to monitor ambient air quality and environmental conditions in real time. 
+
+**Smart Air Monitoring System** is an IoT project designed to monitor ambient air quality and environmental conditions in real time.
 
 Using an ESP32 microcontroller, the system collects data from sensors, processes threshold logic locally to activate hardware alerts, and securely transmits structured JSON data to Cloudflare's serverless edge infrastructure. This project focuses on efficient network handling, memory-safe data processing, and proper hardware safety circuits.
 
 ---
 
 ## 🎯 Objectives
+
 This project aims to:
 - Monitor indoor air quality, smoke, and hazardous gas concentrations in real time.
 - Measure ambient temperature and relative humidity levels accurately.
 - Provide immediate visual (LED) and audible (Buzzer) indicators for safety conditions.
-- Transmit sensor payload securely using lightweight HTTP POST to serverless edge functions.
+- Transmit sensor payloads securely using lightweight HTTP POST requests to serverless edge functions.
 - Present environmental states on an accessible, real-time web dashboard hosted at the edge.
 
 ---
 
 ## 🚀 Features
+
 - **Real-Time Data Acquisition:** Continuous logging of air pollution levels alongside ambient temperature and humidity metrics.
 - **Non-Blocking Timer Execution:** Uses `millis()` routines to manage sensor sampling, local alarms, and cloud transmission concurrently without freezing the code execution thread.
 - **Emergency Cloud Trigger:** Instantly bypasses the standard 15-second update interval to push data to the cloud the exact moment gas levels cross the safety threshold.
 - **Hardware Protection Circuit:** Utilizes a dedicated NPN transistor switch circuit to isolate the buzzer's inductive load and prevent microcontroller GPIO degradation.
-- **Automatic WiFi Reconnection:** Native network state tracking that handles reconnection automatically if the local Wi-Fi connection drops.
-- **Memory-Efficient String Formatting:** Uses `snprintf()` instead of dynamic String concatenation to prevent heap fragmentation and runtime memory leaks.
+- **Automatic Wi-Fi Reconnection:** Native network state tracking that handles reconnection automatically if the local Wi-Fi connection drops.
+- **Memory-Efficient String Formatting:** Uses `snprintf()` instead of dynamic `String` concatenation to prevent heap fragmentation and runtime memory leaks.
 
 ---
 
-## 🛠 Hardware Components
+## 🛠️ Hardware Components
 
 | Component | Qty | Technical Specification / Usage |
 | :--- | :---: | :--- |
@@ -84,19 +87,21 @@ To prevent pulling high currents directly from the ESP32 GPIO, the active buzzer
 ---
 
 ## 🔌 Wiring Diagram
+
 Detailed schematic mapping out the connections between the ESP32, sensors, LEDs, and the transistor-driven buzzer circuit.
 
 ![Wiring](assets/images/wiring.png)
 
 ### Pin Assignment Matrix
+
 | Component | Physical Pin | Target Node / GPIO | Technical Specification |
 | :--- | :--- | :--- | :--- |
 | **MQ-135 Gas** | Analog Out (AO) | `GPIO 34` | Routed via voltage divider step-down (~3.3V max input). |
 | **DHT22 Sensor** | Data Pin | `GPIO 4` | Connected to 3.3V power rail; digital single-bus protocol. |
-| **LED Green** | Anode (+) | `GPIO 27` | Protected by $220\text{ }\Omega$ inline current-limiting resistor. |
-| **LED Red** | Anode (+) | `GPIO 26` | Protected by $220\text{ }\Omega$ inline current-limiting resistor. |
-| **LED Yellow** | Anode (+) | `GPIO 14` | Protected by $220\text{ }\Omega$ inline current-limiting resistor. |
-| **2N2222 BJT** | Base (B) | `GPIO 25` | Driven through $1\text{ k}\Omega$ resistor; acts as a low-side saturation switch. |
+| **LED Green** | Anode (+) | `GPIO 27` | Protected by 220 Ω inline current-limiting resistor. |
+| **LED Red** | Anode (+) | `GPIO 26` | Protected by 220 Ω inline current-limiting resistor. |
+| **LED Yellow** | Anode (+) | `GPIO 14` | Protected by 220 Ω inline current-limiting resistor. |
+| **2N2222 BJT** | Base (B) | `GPIO 25` | Driven through 1 kΩ resistor; acts as a low-side saturation switch. |
 | **Active Buzzer** | Cathode (-) | Transistor Collector | Collector-Emitter loop acts as an isolated ground break. |
 
 ---
@@ -112,13 +117,14 @@ Detailed schematic mapping out the connections between the ESP32, sensors, LEDs,
 ---
 
 ## 📡 System Architecture
+
 The diagram below illustrates how sensor data flows from the embedded hardware to the cloud infrastructure and finally to the web dashboard.
 
 ![Architecture](assets/images/architecture.png)
 
 ---
 
-## 🛠 Tech Stack Matrix
+## 🛠️ Tech Stack Matrix
 
 | Category | Technology / Tool | Specification / Usage |
 | :--- | :--- | :--- |
@@ -146,6 +152,7 @@ The diagram below illustrates how sensor data flows from the embedded hardware t
 ---
 
 ## 📂 Project Structure
+
 ```text
 smart-air-monitoring/
 ├── assets/
@@ -164,8 +171,8 @@ smart-air-monitoring/
 │       ├── index.html
 │       ├── script.js
 │       └── style.css
+├── LICENSE
 └── README.md
-
 ```
 
 ---
@@ -175,21 +182,19 @@ smart-air-monitoring/
 ### 1. Repository Setup
 
 ```bash
-git clone [https://github.com/Virnara/smart-air-monitoring.git](https://github.com/Virnara/smart-air-monitoring.git)
+git clone https://github.com/Virnara/smart-air-monitoring.git
 cd smart-air-monitoring
-
 ```
 
 ### 2. Cloudflare Worker Deployment
 
 1. Navigate to `src/cloudflare/`.
 2. Login and deploy using Wrangler CLI:
+
 ```bash
 npx wrangler login
 npx wrangler deploy worker.js
-
 ```
-
 
 3. Bind your **Cloudflare KV Namespace** to store incoming payload updates.
 
@@ -197,19 +202,16 @@ npx wrangler deploy worker.js
 
 1. Open `src/esp32/smart_air_monitor.ino` in **Arduino IDE**.
 2. Install necessary libraries:
-* `DHT sensor library` by Adafruit
-* `Adafruit Unified Sensor`
-
-
+   - `DHT sensor library` by Adafruit
+   - `Adafruit Unified Sensor`
 3. Select **ESP32 Dev Module** under `Tools > Board`.
 4. Update Wi-Fi and Cloud API parameters in code:
+
 ```cpp
 const char* ssid = "YOUR_WIFI_SSID";
 const char* password = "YOUR_WIFI_PASSWORD";
-const char* serverPath = "[https://your-worker.workers.dev/api/data](https://your-worker.workers.dev/api/data)";
-
+const char* serverPath = "https://your-worker.workers.dev/api/data";
 ```
-
 
 5. Compile and upload to your ESP32 board.
 
@@ -230,14 +232,14 @@ The web dashboard provides real-time visualization of ambient environmental metr
 
 ## 🛣️ Roadmap & Future Enhancements
 
-* [x] Real-time sensor sampling & non-blocking execution routines.
-* [x] Edge-hosted serverless pipeline (Cloudflare Workers + KV).
-* [x] Responsive client-side web monitoring interface.
-* [ ] Persistent historical data logging using Cloudflare D1 / SQL database.
-* [ ] Interactive time-series charts for historical temperature/gas trends.
-* [ ] Telegram Bot integration for instant high-gas danger notifications.
-* [ ] Cross-platform mobile companion app (Flutter).
-* [ ] Predictive air-quality analytics model.
+- [x] Real-time sensor sampling & non-blocking execution routines.
+- [x] Edge-hosted serverless pipeline (Cloudflare Workers + KV).
+- [x] Responsive client-side web monitoring interface.
+- [ ] Persistent historical data logging using Cloudflare D1 / SQL database.
+- [ ] Interactive time-series charts for historical temperature/gas trends.
+- [ ] Telegram Bot integration for instant high-gas danger notifications.
+- [ ] Cross-platform mobile companion app (Flutter).
+- [ ] Predictive air-quality analytics model.
 
 ---
 
@@ -248,16 +250,12 @@ The web dashboard provides real-time visualization of ambient environmental metr
 
 Building practical, modern digital solutions combining software systems and embedded hardware technology.
 
-* 🌐 **Portfolio:** [virnara.github.io](https://virnara.github.io)
-* 🐙 **GitHub:** [@Virnara](https://github.com/Virnara)
-* 📺 **YouTube:** [@Virnara](https://youtube.com/@Virnara)
+- 🌐 **Portfolio:** [virnara.github.io](https://virnara.github.io)
+- 🐙 **GitHub:** [@Virnara](https://github.com/Virnara)
+- 📺 **YouTube:** [@Virnara](https://youtube.com/@Virnara)
 
 ---
 
 ## 📄 License
 
-This project is open-source and available under the [MIT License](https://www.google.com/search?q=LICENSE).
-
-```
-
-```
+This project is open-source and available under the [MIT License](LICENSE).
